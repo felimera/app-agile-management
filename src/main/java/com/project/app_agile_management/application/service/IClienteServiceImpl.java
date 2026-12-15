@@ -1,5 +1,6 @@
 package com.project.app_agile_management.application.service;
 
+import com.project.app_agile_management.application.dto.front.RegistroDto;
 import com.project.app_agile_management.domain.service.IClienteService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -13,8 +14,10 @@ public class IClienteServiceImpl implements IClienteService {
     }
 
     @Override
-    public void registrarCliente(String nombre, String email, String password) {
-        String passwordEncriptada = passwordEncoder.encode(password);
-        // Aquí llamas a tu repositorio JPA para guardar el usuario en MySQL
+    public void registrarCliente(RegistroDto dto) {
+        if (dto.getPassword().equals(dto.getVerificarPassword())) {
+            String passwordEncriptada = passwordEncoder.encode(dto.getPassword());
+            // Aquí llamas a tu repositorio JPA para guardar el usuario en MySQL
+        }
     }
 }
