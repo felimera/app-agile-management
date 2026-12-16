@@ -33,8 +33,8 @@ public class RegistroView extends VerticalLayout {
             registroDto.setNombre(nombre.getValue());
             registroDto.setTelefono(String.valueOf(phone.getValue()));
             registroDto.setCorreo(email.getValue());
-            registroDto.setPassword(password.getValue());
-            registroDto.setVerificarPassword(verifyPassword.getValue());
+            registroDto.setContrasena(password.getValue());
+            registroDto.setVerificarContrasena(verifyPassword.getValue());
             clienteService.registrarCliente(registroDto);
             Notification.show("Cuenta creada con éxito");
             UI.getCurrent().navigate(LoginView.class); // Redirige al login

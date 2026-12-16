@@ -9,6 +9,6 @@ public class RegistroDto {
     private String nombre;
     private String correo;
     private String telefono;
-    private String password;
-    private String verificarPassword;
+    private String contrasena;
+    private String verificarContrasena;
 }

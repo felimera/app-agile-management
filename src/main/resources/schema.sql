@@ -39,6 +39,8 @@ CREATE TABLE IF NOT EXISTS tbl_customer (
     cus_email VARCHAR(150) NOT NULL UNIQUE COMMENT 'Correo electronico unico para login',
     cus_phone VARCHAR(13) NOT NULL COMMENT 'Numero telefónico para login',
     cus_password_hash VARCHAR(255) NOT NULL COMMENT 'Hash seguro de la contraseña',
+    cus_enable BOOLEAN NOT NULL DEFAULT TRUE COMMENT 'Habilitar o inhabilitar el registro del cliente.',
+    cus_rol ENUM('ADMINISTRATOR','CLIENT') NOT NULL DEFAULT 'CLIENT' COMMENT 'Rol que tiene el cliente.',
     cus_creation_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Fecha y hora de registro en el sistema'
 ) ENGINE=InnoDB COMMENT='Cliente del sistema';
 
@@ -144,22 +146,3 @@ CREATE TABLE IF NOT EXISTS tbl_change_history (
     CONSTRAINT fk_customer_history FOREIGN KEY (ch_id_customer) REFERENCES tbl_customer(cus_id),
     CONSTRAINT fk_actien_type_cha_history FOREIGN KEY (ch_id_action_type) REFERENCES ctg_action_type(at_id) ON DELETE CASCADE
 ) ENGINE=InnoDB COMMENT='Auditoria completa y trazabilidad de cambios del proyecto';
-
-INSERT INTO ctg_type_rol (tr_name, tr_description, tr_enable) VALUES
-('PRODUCT_OWNER', 'Responsable de maximizar el valor del producto y gestionar el Product Backlog.', TRUE),
-('SCRUM_MASTER', 'Facilitador del equipo encargado de asegurar la correcta adopción de Scrum y eliminar impedimentos.', TRUE),
-('DEVELOPER', 'Miembro del equipo multidisciplinario encargado de construir y entregar el incremento del producto.', TRUE),
-('OBSERVADOR', 'Usuario con permisos de solo lectura para visualizar el progreso del tablero y métricas del proyecto.', TRUE);
-
-INSERT IGNORE INTO ctg_sprint_statuses (ss_name, ss_description) VALUES
-('PLANNED', 'Sprint creado y en fase de planificación antes de iniciar.'),
-('ACTIVE', 'Sprint actualmente en ejecución por el equipo.'),
-('COMPLETED', 'Sprint finalizado tras cumplir su ciclo de tiempo.'),
-('CANCELLED', 'Sprint interrumpido por el Product Owner debido a que su objetivo quedó obsoleto.');
-
-INSERT IGNORE INTO ctg_action_type (at_name, at_description, at_enable) VALUES
-('CREACION', 'Registro inicial cuando se crea una tarea, historia o elemento de trabajo.', TRUE),
-('MOVIMIENTO_KANBAN', 'Cambio de estado o desplazamiento de una tarjeta entre columnas del tablero Kanban.', TRUE),
-('CAMBIO_SPRINT', 'Asignación, reasignación o retiro de una tarea hacia o desde un Sprint.', TRUE),
-('EDICION', 'Modificación de atributos de la tarea como título, descripción, prioridad, puntos o asignado.', TRUE),
-('ELIMINACION', 'Borrado lógico o físico de un elemento de trabajo o sus componentes asociados.', TRUE);
