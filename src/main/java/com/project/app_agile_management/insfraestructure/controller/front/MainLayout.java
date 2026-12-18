@@ -35,8 +35,7 @@ public class MainLayout extends AppLayout {
         // 2. MENÚ LATERAL IZQUIERDO (Drawer)
         SideNav nav = new SideNav();
         nav.addItem(new SideNavItem("Inicio / Dashboard", DashboardView.class, VaadinIcon.DASHBOARD.create()));
-//        nav.addItem(new SideNavItem("Mis Proyectos", ProyectosView.class, VaadinIcon.FOLDER.create()));
-//        nav.addItem(new SideNavItem("Mi Perfil", PerfilView.class, VaadinIcon.USER.create()));
+        nav.addItem(new SideNavItem("Creación de proyecto", ProjectsView.class, VaadinIcon.FOLDER.create()));
 
         Scroller scroller = new Scroller(nav);
         addToDrawer(scroller); // Agrega el menú al panel izquierdo

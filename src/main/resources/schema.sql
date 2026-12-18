@@ -46,8 +46,8 @@ CREATE TABLE IF NOT EXISTS tbl_customer (
 
 CREATE TABLE IF NOT EXISTS tbl_project (
     pro_id INT AUTO_INCREMENT PRIMARY KEY COMMENT 'Identificador unico del proyecto',
-    pro_name VARCHAR(150) NOT NULL COMMENT 'Nombre descriptivo del proyecto',
-    pro_password_project VARCHAR(10) NOT NULL UNIQUE COMMENT 'Prefijo corto unico para identificar tareas (ej. PROJ)',
+    pro_name VARCHAR(150) NOT NULL UNIQUE COMMENT 'Nombre descriptivo del proyecto',
+    pro_password_project VARCHAR(10) NOT NULL COMMENT 'Prefijo corto unico para identificar tareas (ej. PROJ)',
     pro_type_methodology ENUM('SCRUM', 'KANBAN', 'HIBRIDO') NOT NULL DEFAULT 'HIBRIDO' COMMENT 'Marco de trabajo agíl aplicado',
     pro_description TEXT COMMENT 'Descripcion general y alcance del proyecto',
     pro_start_date DATE NOT NULL COMMENT 'Fecha oficial de inicio del proyecto'
@@ -60,7 +60,8 @@ CREATE TABLE IF NOT EXISTS tbl_member_project (
     mp_id_type_rol INT NOT NULL COMMENT 'FK el tipo de rol',
     UNIQUE KEY uk_proyecto_usuario (mp_id_project, mp_id_customer),
     CONSTRAINT fk_customer_member FOREIGN KEY (mp_id_customer) REFERENCES tbl_customer(cus_id) ON DELETE CASCADE,
-    CONSTRAINT fk_project_member FOREIGN KEY (mp_id_project) REFERENCES tbl_project(pro_id) ON DELETE CASCADE
+    CONSTRAINT fk_project_member FOREIGN KEY (mp_id_project) REFERENCES tbl_project(pro_id) ON DELETE CASCADE,
+    CONSTRAINT fk_type_rol_member FOREIGN KEY (mp_id_type_rol) REFERENCES ctg_type_rol(tr_id) ON DELETE CASCADE
 ) ENGINE=InnoDB COMMENT='Asignacion de usuarios y roles por proyecto';
 
 CREATE TABLE IF NOT EXISTS tbl_sprint (

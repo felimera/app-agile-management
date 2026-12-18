@@ -1,0 +1,11 @@
+html {
+  /* Cambiar color principal de botones, enlaces y focos */
+  --lumo-primary-color: #2563eb;
+  --lumo-primary-text-color: #1d4ed8;
+
+  /* Redondear más o menos los bordes de tarjetas y botones */
+  --lumo-border-radius-m: 0.75rem;
+
+  /* Cambiar fuente tipográfica */
+  --lumo-font-family: 'Inter', 'Segoe UI', sans-serif;
+}
